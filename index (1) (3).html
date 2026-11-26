@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дві імперії | ZNOhub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pangolin&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ZNOhub house style, friendly test-prep, cartoon-bold but tidy
+   IDEA: a sticker-book page: white rounded cards with ink outlines on a red-to-cream band
+   PICTURE: the map in a big outlined card, regions inked like a colouring book
+   COLOUR and TYPE: brand red #b8302b, cream, ink outlines, ochre for Austria; Pangolin display + Montserrat
+   LAYOUT: red hero with logo pill and title card; then card column and map; phone stacks */
+:root{color-scheme:light;--red:#b8302b;--red-d:#962420;--cream:#f7ece2;--cream2:#ead8c6;--ink:#1d1b1a;--mute:#6b5f57;--panel:#fff;
+--land:#fffaf4;--land2:#f6ede3;--edge:#1d1b1a;--far:#efe3d6;--sea:#cfe2e8;--river:#5f95ab;--hov:#ffe3a3;
+--au:#e7b043;--au-soft:#f6dfa3;--au-ink:#1d1b1a;--ru:#b8302b;--ru-soft:#f0c3bd;--ru-ink:#fff;--ok:#2f7d3d;--bad:#b8302b;--line:#ead8c6;--blue:#2b3df0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.hand{font-family:Pangolin,"Comic Sans MS",cursive;font-weight:400;line-height:1.05;margin:0}
+.hero{background:var(--red);position:relative;padding:18px max(4vw,14px) 0}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:
+ radial-gradient(60px 40px at 8% 100%,var(--cream) 98%,#0000) ,radial-gradient(90px 55px at 30% 100%,var(--cream) 98%,#0000),
+ radial-gradient(80px 50px at 58% 100%,var(--cream) 98%,#0000),radial-gradient(100px 60px at 88% 100%,var(--cream) 98%,#0000),
+ linear-gradient(transparent 70%,var(--cream) 70%)}
+.pill{max-width:1240px;margin:0 auto;background:#fff;border-radius:40px;padding:12px 24px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:16px}
+.dots{display:flex;gap:8px}.dots i{width:13px;height:13px;border-radius:50%;display:block}
+.wm{display:block;height:clamp(28px,4.6vw,38px);width:auto}
+.pill .subj{color:var(--mute);font-size:clamp(13px,2vw,17px);white-space:nowrap}
+.tcard{position:relative;z-index:1;max-width:1240px;margin:26px auto 0;background:#fff;border-radius:34px;padding:clamp(20px,3vw,34px);box-shadow:0 12px 0 var(--cream2);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 30px;align-items:center}
+h1{font-size:clamp(40px,7vw,68px)}h1 span{color:var(--red);display:block;transform:rotate(-2deg);transform-origin:left}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;align-items:center;gap:14px;font-family:Pangolin,cursive;font-size:clamp(19px,2.4vw,24px);line-height:1.15}
+.ticks li:nth-child(2){padding-left:22px}
+.ticks svg{width:40px;height:40px;flex:none}
+.heart{position:absolute;width:54px;height:54px;right:-6px;top:-18px}
+.wrap{max-width:1240px;margin:0 auto;padding:28px max(4vw,14px) 40px}
+.layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:22px;align-items:start}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{background:var(--panel);border-radius:24px;padding:20px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.box h2{font-size:30px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.lbl{font-weight:700;font-size:15px}
+button{font:700 16px Montserrat,sans-serif;min-height:46px;border-radius:14px;cursor:pointer;padding:8px 16px;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,.card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.b-ghost{background:#fff;color:var(--ink)}
+.opts button[aria-pressed=true]{background:var(--red);color:#fff}
+.b-main{background:var(--red);color:#fff;width:100%;font-size:18px}
+.b-au{background:var(--au);color:var(--au-ink)}.b-ru{background:var(--ru);color:#fff}
+.stats{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats b{display:block;font:400 32px Pangolin,cursive;line-height:1.1}
+.stats span{font-size:13px;color:var(--mute)}
+.bar{height:10px;background:var(--cream);border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.card{background:#fff;border-radius:24px;padding:26px 18px 22px;min-height:160px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+ border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink);transform:rotate(-1.2deg);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative;z-index:5;transition:transform .25s}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:22px;margin-left:-35px;background:var(--au-soft);border:2px solid var(--ink);border-radius:4px;transform:rotate(3deg)}
+.card.drag{transition:none;pointer-events:none;cursor:grabbing}
+.card .n{font-size:13px;color:var(--mute);position:absolute;top:10px;left:16px;font-weight:700}
+.card .fact{font:400 clamp(25px,2.6vw,31px)/1.12 Pangolin,cursive;text-wrap:balance}
+.card .hint{font-size:13px;color:var(--mute);margin-top:12px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fb{border-color:var(--ok);box-shadow:0 6px 0 var(--ok)}.fb.no{border-color:var(--bad);box-shadow:0 6px 0 var(--bad)}.fb.half{border-color:#c98d14;box-shadow:0 6px 0 #c98d14}
+.fb strong{font:400 26px/1.1 Pangolin,cursive;display:block}.fb p{margin:8px 0 10px}
+.fb .where{font-size:14px;color:var(--mute)}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--bad)}.fb.half strong{color:#a87308}
+.mapbox{background:#fff;border-radius:30px;padding:14px;border:3px solid var(--ink);box-shadow:0 8px 0 var(--ink);position:relative}
+.map{display:block;width:100%;height:auto;border-radius:18px;touch-action:manipulation}
+.readout{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 6px 0;font-size:15px;color:var(--mute)}
+.readout b{color:var(--ink)}
+.tog{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:32px;font-weight:600;color:var(--ink)}
+.tog input{width:22px;height:22px;accent-color:var(--red)}
+.rg{fill:var(--land);stroke:var(--edge);stroke-width:1.8;stroke-linejoin:round;cursor:pointer;transition:fill .25s}
+.rg.alt{fill:var(--land2)}
+.reveal .rg.au{fill:var(--au-soft)}.reveal .rg.ru{fill:var(--ru-soft)}
+.rg.hov{fill:var(--hov)}
+.rg.hit.au{fill:var(--au)}.rg.hit.ru{fill:var(--ru)}
+.rg.miss{stroke:var(--blue);stroke-width:5}
+.bord{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-dasharray:9 5;opacity:0;transition:opacity .3s;pointer-events:none}
+.reveal .bord{opacity:.9}
+.sea{fill:var(--sea)}.far{fill:var(--far)}
+.riv{fill:none;stroke:var(--river);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.cut{fill:none;stroke:var(--edge);stroke-width:1.4;stroke-dasharray:3 4}
+.lb{font:700 14px Montserrat,sans-serif;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fffaf4;stroke-width:3.5px;stroke-linejoin:round}
+.lb.w{fill:#fff;stroke:none}.lb.d{stroke:none}
+.ct{font:600 12px Montserrat,sans-serif;fill:var(--ink);pointer-events:none;opacity:.8}
+.cd{fill:var(--ink);pointer-events:none}
+.seal{font:400 19px Pangolin,cursive;fill:var(--river);text-anchor:middle;pointer-events:none}
+.small .lb,.small .ct,.small .seal{display:none}
+.pin circle{fill:var(--blue);stroke:#fff;stroke-width:3}
+.pin text{font:800 15px Montserrat,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.pin{animation:drop .4s ease-out}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+.big{font:400 clamp(56px,8vw,76px)/1 Pangolin,cursive;color:var(--red)}
+.miss-l{list-style:none;padding:0;margin:12px 0}
+.miss-l li{padding:10px 0;border-top:2px dashed var(--cream2);font-size:15px}
+.miss-l b{display:block;font-size:16px}.miss-l span{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;padding:1px 9px;border-radius:12px;margin-left:6px;font-weight:700;vertical-align:2px;border:2px solid var(--ink)}
+.tag.au{background:var(--au);color:var(--au-ink)}.tag.ru{background:var(--ru);color:#fff}
+.note{font-size:13px;color:var(--mute);margin:6px 6px 0}
+.hide{display:none!important}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.shake{animation:shake .3s}
+@media(prefers-reduced-motion:reduce){.card,.bar i,.rg{transition:none}.shake,.pin{animation:none}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.tcard{grid-template-columns:minmax(0,1fr)}.card{min-height:130px}}
+@media(max-height:500px) and (orientation:landscape){.mapbox{position:static}.map{max-height:80vh}}
+@media(max-width:520px){.dots{display:none}.pill{padding:10px 18px}.ticks li:nth-child(2){padding-left:0}}
+.bank{display:flex;flex-wrap:wrap;gap:8px;max-height:min(58vh,620px);overflow-y:auto;padding:4px 4px 8px;margin:0 -4px}
+.chip{font:400 18px/1.15 Pangolin,"Comic Sans MS",cursive;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;box-shadow:0 3px 0 var(--ink);min-height:44px;text-align:left;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.chip[aria-pressed=true]{background:var(--red);color:#fff}
+.chip.lift{opacity:.35}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-115%) rotate(-3deg);max-width:240px;font:400 18px/1.15 Pangolin,"Comic Sans MS",cursive;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:8px 12px;box-shadow:0 8px 0 var(--ink)}
+@media(max-width:900px){.map{max-height:46vh}.mapbox{order:-1;position:sticky;top:6px;z-index:20;padding:8px;border-radius:22px}.mapbox .readout{padding-top:4px;font-size:13px}.bank{max-height:none}}
+</style>
+</head>
+<body>
+<div class="hero">
+ <header class="pill">
+  <div class="logo">
+   <div class="dots"><i style="background:#d9574a"></i><i style="background:#e5b74c"></i><i style="background:#79b864"></i></div>
+   <img class="wm" src="data:image/png;base64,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" alt="znohub." width="314" height="74">
+  </div>
+  <span class="subj">Історія України</span>
+ </header>
+ <section class="tcard">
+  <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11Z" fill="#b8302b" stroke="#fff" stroke-width="1.6"/></svg>
+  <h1>Дві імперії <span>на мапі України</span></h1>
+  <ul class="ticks">
+   <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="28" height="28" rx="5" fill="#fff" stroke="#1d1b1a" stroke-width="4"/><path d="M9 20l7 8L35 3" fill="none" stroke="#b8302b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>30 фактів з програми НМТ</li>
+   <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="28" height="28" rx="5" fill="#fff" stroke="#1d1b1a" stroke-width="4"/><path d="M9 20l7 8L35 3" fill="none" stroke="#b8302b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>13 регіонів ХІХ століття</li>
+   <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="28" height="28" rx="5" fill="#fff" stroke="#1d1b1a" stroke-width="4"/><path d="M9 20l7 8L35 3" fill="none" stroke="#b8302b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Усі картки разом, обирай будь-яку</li>
+  </ul>
+ </section>
+</div>
+<div class="wrap">
+ <div class="layout">
+  <div class="side">
+   <section class="box" id="setup">
+    <h2>Налаштування</h2>
+    <div class="lbl">Рівень</div>
+    <div class="opts" id="mode">
+     <button class="b-ghost" data-v="easy" aria-pressed="true">Імперія</button>
+     <button class="b-ghost" data-v="hard" aria-pressed="false">Точний регіон</button>
+    </div>
+    <p class="note" id="modeNote" style="margin:0 0 14px">Влучте в будь-який регіон правильної імперії.</p>
+    <button class="b-main" id="start">Почати: усі 30 карток</button>
+   </section>
+
+   <div class="hide side" id="play">
+    <div class="box">
+     <div class="stats">
+      <div><b id="sScore">0</b><span>бали</span></div>
+      <div><b id="sStreak">0</b><span>поспіль</span></div>
+      <div><b id="sLeft">0</b><span>залишилось</span></div>
+     </div>
+     <div class="bar"><i id="prog"></i></div>
+    </div>
+    <div class="box fb hide" id="fb" aria-live="polite">
+     <strong id="fbT"></strong>
+     <p id="fbX"></p>
+     <div class="where" id="fbW"></div>
+    </div>
+    <div class="box">
+     <h2>Усі картки</h2>
+     <p class="note" id="bHint" style="margin:0 0 10px">Перетягніть картку на мапу або торкніться картки, а потім регіону.</p>
+     <div class="bank" id="bank"></div>
+     <div class="btns" id="btns" style="margin-top:12px">
+      <button class="b-au" id="bAu">Австрійська</button>
+      <button class="b-ru" id="bRu">Російська</button>
+     </div>
+    </div>
+   </div>
+
+   <section class="box hide" id="end">
+    <div class="big" id="eScore"></div>
+    <h2 id="eTitle" style="margin-top:6px;font-size:24px"></h2>
+    <ul class="miss-l" id="eMiss"></ul>
+    <button class="b-main" id="again">Грати ще раз</button>
+   </section>
+  </div>
+
+  <div class="mapbox">
+   <svg class="map" id="map" viewBox="0 0 740 580" role="img" aria-label="Мапа українських земель у XIX столітті"></svg>
+   <div class="readout">
+    <span id="ro">Наведіть на регіон, щоб побачити назву</span>
+    <label class="tog"><input type="checkbox" id="rev"> Показати кордони імперій</label>
+   </div>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const P=([lo,la])=>[+((lo-21.8)*40).toFixed(1),+((53.6-la)*60).toFixed(1)];
+const pt={G1:[22.6,50.4],G2:[24.1,50.55],G3:[25.2,50.15],G4:[25.95,49.9],G5:[26.15,49.5],G6:[26.3,48.8],G7:[26.4,48.55],G8:[26,48.62],G9:[25.4,48.7],G10:[25.2,48.25],G11:[24.6,47.9],G12:[24,48.3],G13:[23.2,48.75],G14:[22.6,49.1],
+Z0:[22.15,48.95],Z1:[24.3,47.85],Z2:[23.5,47.95],Z3:[22.9,48],Z4:[22.6,48.1],Z5:[22.15,48.4],
+B1:[26.6,48.25],B2:[26.3,47.75],B3:[25.9,47.35],B4:[25.1,47.3],B5:[24.6,47.65],
+V1:[23.7,51],V2:[23.6,51.55],V3:[25,51.95],V4:[27,51.9],V5:[29.3,51.5],V6:[29,50.5],V7:[28.4,49.75],V8:[27.5,49.6],V9:[26.6,49.7],
+P1:[29.3,49.2],P2:[30.3,48.4],P3:[29.9,47.85],P4:[29.2,47.6],P5:[28.2,48.2],P6:[27.3,48.45],
+K1:[30.55,51.5],D1:[30.6,50.45],C0:[30.85,50.2],D2:[31.45,50],D3:[32.06,49.44],D4:[32.75,49.15],D5:[33.42,49.07],D6:[34.3,48.65],D7:[35,48.45],D8:[35.15,47.85],D9:[34.4,47.57],D10:[33.5,46.8],D11:[32.6,46.6],D12:[31.95,46.6],
+K2:[32,48.75],K3:[31,48.6],
+CH1:[30.9,52],CH2:[31.5,52.6],CH3:[32.3,53.35],CH4:[33,53.1],CH5:[33.6,52.4],CH6:[34.3,51.8],C1:[32,50.6],C2:[33,50.9],C3:[34,51.1],
+PL1:[34.3,50.6],PL2:[35.1,49.6],PL3:[35,49.2],PL4:[34.6,48.55],
+H1:[35,51.15],H2:[36.2,50.6],H3:[37.5,50.4],H4:[38.5,50.3],H5:[39.6,49.6],H6:[39.3,49],H7:[38.2,48.95],H8:[37.3,48.75],H9:[36.3,48.9],H10:[35.5,49],
+E1:[39.2,48.3],E2:[38.4,47.4],E3:[38.2,47.1],E4:[37.2,47],E5:[36.6,47.4],E6:[35.6,47.5],E7:[34.9,47.6],
+T1:[36.8,46.75],T2:[36,46.65],T3:[35.3,46.35],T4:[34.8,46.18],T5:[34.2,46.1],T6:[33.8,46.15],T7:[32.9,46.12],T8:[32.3,46.15],T9:[31.8,46.3],T10:[31.55,46.55],
+O1:[31.55,46.62],O2:[30.75,46.47],O3:[30.3,46.15],O4:[29.6,46.85],O5:[29.2,47.3],
+S1:[29.75,45.6],S2:[29.65,45.25],S3:[28.85,45.35],S4:[28.2,45.45],S5:[28.15,46],S6:[27.8,47.2]};
+const crimea=[[34,46],[34.5,45.95],[34.9,45.6],[35.45,45.3],[36,45.45],[36.6,45.45],[36.45,45.25],[35.9,45],[35.4,45.03],[35,44.82],[34.5,44.72],[34.2,44.48],[33.7,44.4],[33.5,44.6],[33.55,44.9],[33.37,45.2],[33,45.3],[32.5,45.4],[33.1,45.9],[33.6,46.08]];
+const s=a=>a.split(" ").map(k=>pt[k]);
+const R={
+ gal:{n:"Галичина (східна)",e:"au",p:s("G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13 G14"),l:[24.3,49.55]},
+ buk:{n:"Буковина",e:"au",p:s("G9 G8 B1 B2 B3 B4 B5 G11 G10"),l:[25.6,47.85]},
+ zak:{n:"Закарпаття",e:"au",p:s("Z0 G14 G13 G12 G11 Z1 Z2 Z3 Z4 Z5"),l:[23.1,48.38]},
+ vol:{n:"Волинь",e:"ru",p:s("G2 V1 V2 V3 V4 V5 V6 V7 V8 V9 G4 G3"),l:[26.4,50.85]},
+ pod:{n:"Поділля",e:"ru",p:s("G4 V9 V8 V7 P1 P2 P3 P4 P5 P6 G7 G6 G5"),l:[28,48.95]},
+ kyiv:{n:"Київщина",e:"ru",p:s("V5 K1 D1 C0 D2 D3 D4 K2 K3 P2 P1 V7 V6"),l:[30,49.75]},
+ cher:{n:"Чернігівщина",e:"ru",p:s("K1 CH1 CH2 CH3 CH4 CH5 CH6 C3 C2 C1 C0 D1"),l:[32.5,51.75]},
+ polt:{n:"Полтавщина",e:"ru",p:s("C0 C1 C2 C3 PL1 PL2 PL3 PL4 D6 D5 D4 D3 D2"),l:[33.3,49.85]},
+ khar:{n:"Слобожанщина (Харківська губ.)",s:"Слобожанщина",e:"ru",p:s("PL1 H1 H2 H3 H4 H5 H6 H7 H8 H9 H10 PL3 PL2"),l:[37.1,49.65]},
+ kat:{n:"Катеринославщина",e:"ru",p:s("PL4 PL3 H10 H9 H8 H7 H6 E1 E2 E3 E4 E5 E6 E7 D8 D7"),l:[36.9,48.15]},
+ kher:{n:"Херсонщина",e:"ru",p:s("K3 K2 D4 D5 D6 PL4 D7 D8 E7 D9 D10 D11 D12 O1 O2 O3 O4 O5 P4 P3 P2"),l:[31.6,47.7]},
+ taur:{n:"Таврія (з Кримом)",s:"Таврія",e:"ru",p:[...s("E7 E6 E5 E4 T1 T2 T3 T4 T5 T6"),...crimea,...s("T7 T8 T9 T10 D12 D11 D10 D9")],l:[35.3,46.95]},
+ bess:{n:"Бессарабія",e:"ru",p:s("G8 G7 P6 P5 P4 O5 O4 O3 S1 S2 S3 S4 S5 S6 B1"),l:[28.7,46.75]}
+};
+const AU=Object.keys(R).filter(k=>R[k].e==="au"),RU=Object.keys(R).filter(k=>R[k].e==="ru");
+const sea=[[28.6,43.3],...s("S2 S1 O3 O2 O1 T10 T9 T8 T7"),
+ [33.6,46.08],[33.1,45.9],[32.5,45.4],[33,45.3],[33.37,45.2],[33.55,44.9],[33.5,44.6],[33.7,44.4],[34.2,44.48],[34.5,44.72],[35,44.82],[35.4,45.03],[35.9,45],[36.45,45.25],[36.6,45.45],[36,45.45],[35.45,45.3],
+ ...s("T4 T3 T2 T1 E4 E3"),[39.3,47.2],[38.5,46.4],[37.9,45.7],[36.9,45.4],[36.7,45.35],[36.9,45.1],[37.3,44.95],[37.8,44.7],[39.1,44.1],[40.8,43.4],[40.8,43.3]];
+const dnipro=s("K1 D1 C0 D2 D3 D4 D5 D6 PL4 D7 D8 E7 D9 D10 D11 D12");
+const dnister=[...s("G9 G8 G7 P6 P5 P4 O5 O4"),[30.1,46.3]];
+const border=[...s("G2 G3 G4 G5 G6 G7 G8 B1")];
+const cities=[["Львів",24.03,49.84],["Київ",30.52,50.45],["Харків",36.23,49.99],["Одеса",30.7,46.5],["Чернівці",25.94,48.29]];
+
+const F=[
+["«Енеїда» Івана Котляревського (1798)","ru","polt","Перша книжка нової української літератури, написана народною мовою. Котляревський — полтавець, у Полтаві він жив і працював.",["Полтава",34.55,49.59]],
+["Устим Кармалюк","ru","pod","Ватажок селянського руху на Поділлі (1813–1835) проти кріпосного гніту."],
+["Повстання Чернігівського полку (1825–1826)","ru","kyiv","Виступ декабристів Південного товариства на зламі грудня 1825 – січня 1826 р. Відбувся на Київщині, в районі Василькова.",["Васильків",30.32,50.18]],
+["Перше видання «Кобзаря» (1840)","ru","A","Збірку Тараса Шевченка видали в Петербурзі. Шевченко — уродженець Київщини, підданий Російської імперії."],
+["Кирило-Мефодіївське братство (1846–1847)","ru","kyiv","Таємна організація в Києві: М. Костомаров, П. Куліш, Т. Шевченко. Програмні документи — «Книга буття українського народу» та Статут. Царська влада братство розгромила.",["Київ",30.52,50.45]],
+["Відкриття університету в Харкові (1805)","ru","khar","Перший університет на Наддніпрянщині, засновано з ініціативи Василя Каразіна.",["Харків",36.23,49.99]],
+["Відкриття університету в Києві (1834)","ru","kyiv","Університет св. Володимира. Влада прагнула посилити російський вплив на Правобережжі після польського повстання 1830–1831 рр.",["Київ",30.52,50.45]],
+["Ліквідація греко-католицької церкви на Правобережжі (1839)","ru","vol pod kyiv","Царська влада ліквідувала унію, а парафії приєднала до Російської православної церкви. Складова асиміляційної політики."],
+["Маніфест про скасування кріпосного права (19 лютого 1861)","ru","A","Маніфест Олександра II скасував кріпацтво в усій Російській імперії. Селяни мусили викуповувати свої наділи."],
+["Валуєвський циркуляр (1863)","ru","A","Міністр внутрішніх справ П. Валуєв заборонив друкувати українською навчальні й релігійні книжки. Діяв на всіх землях у складі Російської імперії."],
+["Емський указ (1876)","ru","A","Олександр II заборонив ввозити з-за кордону й друкувати українські книжки, ставити вистави українською. Наслідком стало закриття Південно-Західного відділу РГТ."],
+["Південно-Західний відділ Російського географічного товариства (1873–1876)","ru","kyiv","Діяв у Києві. Його вели громадівці П. Чубинський, В. Антонович, М. Драгоманов. Збирав фольклор та етнографічні матеріали, провів одноденний перепис Києва 1874 р.",["Київ",30.52,50.45]],
+["Братство тарасівців (1891–1893)","ru","khar kyiv polt","Таємна молодіжна організація, яку заснували харківські студенти на могилі Шевченка в Каневі. Однією з перших висунула ідею самостійності України.",["Канів",31.46,49.75]],
+["Кримська війна (1853–1856)","ru","taur","Війна Росії проти Туреччини, Великої Британії, Франції та Сардинії. Головна подія — оборона Севастополя 1854–1855 рр. Росія зазнала поразки.",["Севастополь",33.55,44.62]],
+["Відкриття Новоросійського університету (1865)","ru","kher","Університет в Одесі, заснований на базі Рішельєвського ліцею.",["Одеса",30.7,46.5]],
+["Товариство греко-католицьких священиків (1816)","au","gal","Освітнє товариство, засноване в Перемишлі з ініціативи Івана Могильницького, щоб поширювати освіту рідною мовою.",["Перемишль",22.78,49.78]],
+["«Руська трійця» (1833–1837)","au","gal","Гурток Маркіяна Шашкевича, Івана Вагилевича та Якова Головацького у Львові.",["Львів",24.03,49.84]],
+["Альманах «Русалка Дністровая» (1837)","au","gal","Альманах «Руської трійці» народною мовою. Видали в Будапешті (тоді Буда), бо львівська цензура його заборонила."],
+["Скасування панщини в Галичині (1848)","au","gal","Під час революції 1848–1849 рр. («Весна народів») австрійський уряд навесні 1848 р. скасував панщину в Галичині."],
+["Головна Руська Рада (1848–1851)","au","gal","Перша українська політична організація, створена у Львові. Її очолив єпископ Григорій Яхимович.",["Львів",24.03,49.84]],
+["Газета «Зоря Галицька» (1848)","au","gal","Перша українськомовна газета, друкований орган Головної Руської Ради у Львові.",["Львів",24.03,49.84]],
+["Собор руських учених (1848)","au","gal","Наукова конференція у Львові, яка обговорювала питання мови, освіти й історії. Того ж року постала Галицько-руська матиця.",["Львів",24.03,49.84]],
+["Лук'ян Кобилиця","au","buk","Ватажок селянського руху на Буковині в 1840-х рр. 1848 р. обраний депутатом австрійського парламенту."],
+["Олександр Духнович","au","zak","Будитель Закарпаття, греко-католицький священник, автор букваря для краю (1847)."],
+["Товариство «Просвіта» (1868)","au","gal","Засноване у Львові народовцями для поширення освіти серед народу.",["Львів",24.03,49.84]],
+["Літературне товариство ім. Шевченка (1873)","au","gal","Засноване у Львові коштом меценатів із Наддніпрянщини. Від 1892 р. — Наукове товариство імені Шевченка, видавало «Записки НТШ».",["Львів",24.03,49.84]],
+["Русько-українська радикальна партія (1890)","au","gal","Перша українська політична партія, створена у Львові. Засновники — Іван Франко та Михайло Павлик.",["Львів",24.03,49.84]],
+["Українська національно-демократична партія (1899)","au","gal","Створена у Львові за участю Івана Франка, Михайла Грушевського, Юліана Романчука. Того ж року постала Українська соціал-демократична партія.",["Львів",24.03,49.84]],
+["Юрій Федькович","au","buk","Письменник, якого називають «буковинським соловейком». Писав народною мовою, редагував шкільні книжки для Буковини."],
+["Відкриття Чернівецького університету (1875)","au","buk","Університет на Буковині, мав кафедру української мови та літератури.",["Чернівці",25.94,48.29]]
+].map(a=>({t:a[0],e:a[1],r:a[2]==="A"?(a[1]==="au"?AU:RU):a[2].split(" "),x:a[3],p:a[4]}));
+
+const $=id=>document.getElementById(id);
+const map=$("map"),NS="http://www.w3.org/2000/svg";
+const poly=a=>a.map(P).map(q=>q.join(",")).join(" ");
+let svg=`<rect class="far" x="0" y="0" width="740" height="580"/><polygon class="sea" points="${poly(sea)}"/>`;
+Object.keys(R).forEach((k,i)=>{svg+=`<polygon class="rg ${R[k].e}${i%2?" alt":""}" id="r-${k}" data-r="${k}" points="${poly(R[k].p)}"/>`});
+svg+=`<polyline class="riv" points="${poly(dnipro)}"/><polyline class="riv" points="${poly(dnister)}"/>`;
+svg+=`<polyline class="cut" points="${poly([pt.G1,pt.G14])}"/>`;
+svg+=`<polyline class="bord" points="${poly(border)}"/>`;
+svg+=`<text class="seal" x="${P([31.3,44.9])[0]}" y="${P([31.3,44.9])[1]}">Чорне море</text><text class="seal" x="${P([37.2,46.25])[0]}" y="${P([37.2,46.25])[1]}">Азовське м.</text>`;
+for(const c of cities){const [x,y]=P([c[1],c[2]]);svg+=`<circle class="cd" cx="${x}" cy="${y}" r="3"/><text class="ct" x="${x+5}" y="${y-4}">${c[0]}</text>`}
+Object.keys(R).forEach(k=>{const [x,y]=P(R[k].l);svg+=`<text class="lb" id="l-${k}" x="${x}" y="${y}">${R[k].s||R[k].n.split(" (")[0]}</text>`});
+svg+=`<g id="pins"></g>`;
+map.innerHTML=svg;
+const ro=new ResizeObserver(()=>map.classList.toggle("small",map.clientWidth<520));ro.observe(map);
+
+let mode="easy",pool=[],score=0,streak=0,best=0,miss=[],done=0,playing=false,sel=null,justDragged=false;
+const bank=$("bank");
+function pick(id,cb){const bs=document.querySelectorAll("#"+id+" button");bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));cb(b.dataset.v)}))}
+pick("mode",v=>{mode=v;$("modeNote").textContent=v==="easy"?"Влучте в будь-який регіон правильної імперії.":"Влучте в конкретний регіон. Правильна імперія, але не той регіон — пів бала."});
+const fmt=n=>n.toLocaleString("uk-UA");
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function clearMarks(){map.querySelectorAll(".rg").forEach(r=>r.classList.remove("hit","miss","hov"));map.querySelectorAll(".lb").forEach(l=>l.classList.remove("w","d"));$("pins").innerHTML=""}
+function start(){
+ pool=shuffle(F.map((_,k)=>k));score=0;streak=0;best=0;done=0;miss=[];sel=null;playing=true;
+ $("setup").classList.add("hide");$("end").classList.add("hide");$("play").classList.remove("hide");
+ $("btns").classList.toggle("hide",mode!=="easy");$("fb").classList.add("hide");
+ map.classList.toggle("reveal",$("rev").checked);clearMarks();renderBank();stats();
+}
+function renderBank(){
+ bank.innerHTML="";
+ if(!pool.length){const b=document.createElement("button");b.className="b-main";b.textContent="Показати результати";b.addEventListener("click",finish);bank.appendChild(b);$("btns").classList.add("hide");return}
+ for(const k of pool){const b=document.createElement("button");b.className="chip";b.dataset.k=k;b.setAttribute("aria-pressed",k===sel);b.textContent=F[k].t;bank.appendChild(b)}
+}
+function select(k){sel=sel===k?null:k;$("ro").textContent=sel!==null?"Виберіть регіон для картки":"Наведіть на регіон, щоб побачити назву";bank.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",+c.dataset.k===sel));if(sel!==null)clearMarks()}
+function stats(){
+ $("sScore").textContent=fmt(score);$("sStreak").textContent=streak;$("sLeft").textContent=pool.length;
+ $("prog").style.width=(done/F.length*100)+"%";
+}
+function answer(k,rid,empOnly){
+ if(!playing||k===null||!pool.includes(k))return;
+ clearMarks();
+ const f=F[k],e=empOnly||R[rid].e,empOk=e===f.e,regOk=!empOnly&&f.r.includes(rid);
+ let pts=0,cls="no",title="";
+ if(mode==="easy"){pts=empOk?1:0;cls=empOk?"ok":"no";title=empOk?"Правильно!":"Ні, це "+(f.e==="au"?"Австрійська":"Російська")+" імперія."}
+ else if(regOk){pts=1;cls="ok";title="Правильно, точне влучання!"}
+ else if(empOk){pts=.5;cls="half";title="Імперія правильна, але регіон інший. Пів бала."}
+ else title="Ні, це "+(f.e==="au"?"Австрійська":"Російська")+" імперія.";
+ score+=pts;if(pts===1){streak++;best=Math.max(best,streak)}else{streak=0;miss.push(f)}
+ for(const r of f.r){$("r-"+r).classList.add("hit");$("l-"+r).classList.add(f.e==="ru"?"w":"d")}
+ if(!empOnly&&!f.r.includes(rid))$("r-"+rid).classList.add("miss");
+ if(f.p){const [x,y]=P([f.p[1],f.p[2]]);$("pins").innerHTML=`<g class="pin"><circle cx="${x}" cy="${y}" r="7"/><text x="${x+11}" y="${y+5}">${f.p[0]}</text></g>`}
+ const all=f.r.length===(f.e==="au"?AU:RU).length;
+ $("fb").className="box fb "+cls;$("fbT").textContent=title;
+ $("fbX").textContent="«"+f.t+"». "+f.x;
+ $("fbW").textContent="На мапі: "+(all?"усі землі "+(f.e==="au"?"Австрійської":"Російської")+" імперії":f.r.map(r=>R[r].n).join(", "));
+ pool=pool.filter(x=>x!==k);done++;sel=null;$("ro").textContent="Наведіть на регіон, щоб побачити назву";renderBank();stats();
+}
+function finish(){
+ playing=false;clearMarks();map.classList.add("reveal");
+ $("play").classList.add("hide");$("end").classList.remove("hide");
+ const p=score/F.length;
+ $("eScore").textContent=fmt(score)+" / "+F.length;
+ $("eTitle").textContent=(p===1?"Бездоганно! ":p>=.8?"Чудовий результат! ":p>=.5?"Непогано, є що повторити. ":"Варто повторити тему. ")+"Найдовша серія: "+best+". На мапі тепер видно кордони імперій.";
+ const ul=$("eMiss");ul.innerHTML="";
+ if(miss.length){const h=document.createElement("li");h.innerHTML="<b>Що варто розібрати:</b>";ul.appendChild(h)}
+ for(const f of miss){
+  const li=document.createElement("li"),b=document.createElement("b"),tg=document.createElement("span"),sp=document.createElement("span");
+  b.textContent=f.t;tg.className="tag "+f.e;tg.textContent=f.r.length===(f.e==="au"?AU:RU).length?(f.e==="au"?"Австрія":"Росія"):f.r.map(r=>R[r].s||R[r].n.split(" (")[0]).join(", ");
+  b.appendChild(tg);sp.textContent=f.x;li.append(b,sp);ul.appendChild(li);
+ }
+ $("end").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("start").addEventListener("click",start);
+$("again").addEventListener("click",()=>{$("end").classList.add("hide");$("setup").classList.remove("hide");map.classList.toggle("reveal",$("rev").checked)});
+const need=()=>{$("bHint").textContent="Спершу виберіть картку зі списку.";setTimeout(()=>$("bHint").textContent="Перетягніть картку на мапу або торкніться картки, а потім регіону.",1800)};
+$("bAu").addEventListener("click",()=>sel===null?need():answer(sel,null,"au"));
+$("bRu").addEventListener("click",()=>sel===null?need():answer(sel,null,"ru"));
+$("rev").addEventListener("change",e=>map.classList.toggle("reveal",e.target.checked||!playing&&!$("end").classList.contains("hide")));
+bank.addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c||justDragged)return;select(+c.dataset.k)});
+document.addEventListener("keydown",e=>{
+ if(!playing||sel===null||mode!=="easy")return;
+ if(e.key==="ArrowLeft"){e.preventDefault();answer(sel,null,"au")}
+ else if(e.key==="ArrowRight"){e.preventDefault();answer(sel,null,"ru")}
+});
+let hovEl=null;
+function setHov(el){if(hovEl===el)return;if(hovEl)hovEl.classList.remove("hov");hovEl=el;if(el&&playing)el.classList.add("hov");
+ $("ro").innerHTML=el?"Регіон: <b></b>":(sel!==null?"Виберіть регіон для картки":"Наведіть на регіон, щоб побачити назву");if(el)$("ro").querySelector("b").textContent=R[el.dataset.r].n}
+map.addEventListener("pointermove",e=>{if(drag&&drag.m)return;setHov(e.target.closest?e.target.closest("[data-r]"):null)});
+map.addEventListener("pointerleave",()=>{if(!(drag&&drag.m))setHov(null)});
+map.addEventListener("click",e=>{const r=e.target.closest&&e.target.closest("[data-r]");if(r&&sel!==null){const k=sel;setHov(null);answer(k,r.dataset.r)}});
+let drag=null,ghost=null;
+bank.addEventListener("pointerdown",e=>{const c=e.target.closest(".chip");if(!c||!playing)return;drag={k:+c.dataset.k,x:e.clientX,y:e.clientY,m:false,el:c,t:e.pointerType}});
+window.addEventListener("pointermove",e=>{
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+ if(!drag.m){
+  if(Math.hypot(dx,dy)<8)return;
+  if(drag.t==="touch"&&Math.abs(dy)>Math.abs(dx)){drag=null;return}
+  drag.m=true;ghost=document.createElement("div");ghost.className="ghost";ghost.textContent=F[drag.k].t;document.body.appendChild(ghost);drag.el.classList.add("lift");
+ }
+ e.preventDefault();
+ ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";
+ const el=document.elementFromPoint(e.clientX,e.clientY);setHov(el&&el.closest?el.closest("[data-r]"):null);
+},{passive:false});
+function endDrag(e,drop){
+ if(!drag)return;const d=drag;drag=null;if(!d.m)return;
+ ghost.remove();ghost=null;d.el.classList.remove("lift");justDragged=true;setTimeout(()=>justDragged=false,50);
+ const el=drop&&document.elementFromPoint(e.clientX,e.clientY),r=el&&el.closest?el.closest("[data-r]"):null;
+ setHov(null);if(r)answer(d.k,r.dataset.r);
+}
+window.addEventListener("pointerup",e=>endDrag(e,true));window.addEventListener("pointercancel",e=>endDrag(e,false));
+}
+</script>
+</body>
+</html>
